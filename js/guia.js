@@ -2,7 +2,7 @@
    Cuenta → Herramientas → "Guía de Ápex". Explica todas las funciones del panel y de la app del usuario.
    REGLA: cada cambio en la app actualiza esta guía en el mismo cambio (ver CLAUDE.md) y la fecha GUIA_FECHA.
    Se carga de último: su envoltorio de renderHome reemplaza la página de Cuenta mientras la guía está abierta. */
-const GUIA_FECHA = '13 de noviembre de 2026';
+const GUIA_FECHA = '6 de diciembre de 2026';
 const GUIA = [
   {t: 'Primeros pasos', h: `
     <p>Ápex tiene dos caras: tu <b>panel de fisio</b>, donde creas y ajustas los planes, y la <b>app del usuario</b>, donde cada persona ve su plan, hace su chequeo diario y registra sus sesiones.</p>
@@ -49,6 +49,7 @@ const GUIA = [
     <h4>La semana es un borrador</h4>
     <ul><li>La app propone la semana y <b>tú la editas</b>. Manda lo que escribes: tus series se respetan aunque sea semana de descarga.</li>
     <li>Cada día tiene tres bloques: <b>Activación</b>, <b>Neuro</b> y <b>Central</b>. Formatos: series, intermitente, AMRAP, EMOM e intervalos.</li>
+    <li><b>Intermitentes:</b> al cambiar el formato general del bloque (trabajo : pausa × rondas), todos los ejercicios del bloque se ajustan solos: series = rondas y reps = trabajo:pausa. Las reps escritas con otro formato (por ejemplo "10 c/u") no se tocan. El título del bloque no repite los números: el formato real se ve a la derecha.</li>
     <li>Las sesiones apuntan a 45–75 min. Es solo un estimado: la app avisa si un día queda muy por fuera, pero nunca quita ejercicios.</li>
     <li>La terapia (isometría, TKE y ejercicios marcados como terapia) nunca se recorta: ni por tiempo, ni en descarga, ni en día rojo.</li></ul>`},
   {t: 'Editar el plan, plantillas e historial', h: `
