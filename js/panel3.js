@@ -125,7 +125,8 @@ renderHome = function(){
     const resp = cnt.g + cnt.y + cnt.r, mood = cnt.r ? 'serio' : resp ? 'feliz' : 'normal';
     const t = !infos.length ? 'Cuando agregues a tu primera persona, aquí te cuento cómo llega cada día.'
       : `${resp ? `Hoy respondieron ${resp} de ${infos.length}.` : 'Nadie ha respondido el chequeo todavía.'}${cnt.r ? ` ${cnt.r} en rojo: revísalos primero.` : cnt.y ? ` ${cnt.y} en amarillo.` : resp ? ' Todo en orden.' : ''}`;
-    hd?.insertAdjacentHTML('afterend', `<div class="fx-mk mk-ask mk-vars">${mkMini(mkFisio(), mood)}<p>${esc(t)}</p></div>`);
+    // La mascota solo saluda cuando todo está en orden: los rojos y amarillos ya están en "Requiere atención" (no repetirlos).
+    if(!infos.length || (!cnt.r && !cnt.y)) hd?.insertAdjacentHTML('afterend', `<div class="fx-mk mk-ask mk-vars">${mkMini(mkFisio(), mood)}<p>${esc(t)}</p></div>`);
   }
   if(FX.tab === 'cuenta' && !home.querySelector('.fx-mksec')){
     const m = mkFisio(), out = home.querySelector('.fx-out')?.closest('.fx-sec');

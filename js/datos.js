@@ -52,6 +52,18 @@ const LV = {A:'Metaanálisis o ECA consistentes',B:'ECA aislados o resultados mi
 
 /* ===================== UTILIDADES ===================== */
 const $ = s => document.querySelector(s);
+/* Generador de PDF: se descarga solo cuando alguien pide un PDF (no en cada apertura de la app). */
+const PDF_URL = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+let _pdfCarga = null;
+function cargarPDF(){
+  if(window.jspdf) return Promise.resolve(true);
+  if(!_pdfCarga) _pdfCarga = new Promise(res => {
+    const sc = document.createElement('script'); sc.src = PDF_URL; sc.async = true;
+    sc.onload = () => res(!!window.jspdf); sc.onerror = () => { _pdfCarga = null; res(false); };
+    document.head.appendChild(sc);
+  });
+  return _pdfCarga;
+}
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num = v => (v === '' || v === null || v === undefined || isNaN(+v)) ? null : +v;
 const clone = o => JSON.parse(JSON.stringify(o));

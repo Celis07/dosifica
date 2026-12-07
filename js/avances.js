@@ -86,8 +86,7 @@ renderHome = function(){
     }
     if(FX.tab === 'inicio' && (d == null || d >= 7) && !home.querySelector('.rsp-av') && LS.get('apex_resp_omit') !== todayISO()){
       const html = `<section class="fx-w rsp-av" role="status"><span><b>Respaldo semanal</b><span>${esc(sub)}. Descárgalo y guárdalo fuera del celular.</span></span><div><button type="button" class="pri" data-rsp>Descargar</button><button type="button" data-rspomit>Hoy no</button></div></section>`;
-      const anchor = home.querySelector('.sg-home') || home.querySelector('.fx-mk') || home.querySelector('.fx-hd');
-      anchor ? anchor.insertAdjacentHTML('afterend', html) : home.querySelector('.fx-page')?.insertAdjacentHTML('afterbegin', html);
+      home.querySelector('.fx-page')?.insertAdjacentHTML('beforeend', html);   // al final: lo urgente (cómo llegan hoy) va primero
     }
   }catch(e){ console.error(e); }
   return r;

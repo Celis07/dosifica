@@ -2,7 +2,7 @@
    El fisio ya no necesita el correo de la persona para darle acceso.
    - Fisio: en "Enviar acceso", si la ficha no tiene correo, el botón principal es "Crear enlace de registro"
      (copiar / WhatsApp / compartir). Escribir el correo uno mismo queda como alternativa debajo.
-     El enlace sirve para esa ficha, una sola vez, y vence en 7 días. Crear otro anula el anterior.
+     El enlace sirve para esa ficha, una sola vez, y vence en 48 horas. Crear otro anula el anterior.
    - Persona: abre el enlace → "Hola, Paola" → escribe su correo → Continuar. La función "invitacion"
      une ese correo a su ficha y abre la sesión; luego sigue lo de siempre: consentimiento → contraseña → plan.
    - La vista previa de WhatsApp no gasta el enlace: solo se usa al tocar Continuar. */
@@ -34,14 +34,14 @@ accRowHTML = function(){
     <div class="actions" style="margin:0"><button type="button" class="dark" id="invMake"${a.busy ? ' disabled' : ''}>${a.busy ? 'Creando…' : (a.link ? 'Crear otro enlace' : 'Crear enlace de registro')}</button></div>
     ${a.link ? `<label class="f" style="margin-top:8px">Enlace de registro<input type="text" id="invUrl" readonly value="${esc(a.link)}"></label>
       <div class="actions" style="margin-top:6px"><button type="button" id="invCopy">Copiar enlace</button><button type="button" id="invWa">Enviar por WhatsApp</button>${navigator.share ? '<button type="button" id="invShare">Compartir…</button>' : ''}</div>
-      <p class="small" style="margin:6px 0 0">Sirve una sola vez y vence en 7 días. Si creas otro, este deja de servir. Envíaselo solo a ${nom}, no a un grupo.</p>` : ''}
+      <p class="small" style="margin:6px 0 0">Sirve una sola vez y vence en 48 horas. Si creas otro, este deja de servir. Envíaselo solo a ${nom}, no a un grupo.</p>` : ''}
     ${a.msg ? `<p class="lgmsg ${a.kind || ''}" style="margin:6px 0 0" role="status">${a.msg}</p>` : ''}
     <p class="small" style="margin:10px 0 0"><button type="button" class="linkbtn" id="invAlt">Ya tengo su correo: escribirlo yo</button></p>
   </div>`;
 };
 function invMsg(){
   const n = (st.nombre || '').trim().split(/\s+/)[0];
-  return `Hola${n ? ' ' + n : ''}, este es tu enlace para crear tu cuenta en Ápex y ver tu plan de entrenamiento: ${INV.link}\n\nÁbrelo, escribe tu correo y sigue los pasos. Sirve una sola vez y vence en 7 días.`;
+  return `Hola${n ? ' ' + n : ''}, este es tu enlace para crear tu cuenta en Ápex y ver tu plan de entrenamiento: ${INV.link}\n\nÁbrelo, escribe tu correo y sigue los pasos. Sirve una sola vez y vence en 48 horas.`;
 }
 async function invMake(){
   if(/sin guardar/i.test($('#saveState')?.textContent || '')) await save(true);

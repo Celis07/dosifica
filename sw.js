@@ -2,14 +2,16 @@
    - Archivos propios (HTML, CSS, JS): primero la red (para recibir cambios al instante), si falla, la copia guardada.
    - Librerías y fuentes de CDN (con versión fija): copia guardada primero y se renueva en segundo plano.
    - Supabase (datos y acceso) nunca pasa por aquí: lo maneja la app con su propia cola. */
-const V = 'apex-v85';
+const V = 'apex-v86';
 const CORE = ['./', 'index.html', 'css/app.css', 'css/ios.css', 'css/hoy.css', 'css/tabata.css', 'css/recepcion.css', 'css/panel2.css', 'css/login.css', 'css/mascota.css', 'css/mascota2.css', 'css/adherencia2.css', 'css/tema.css', 'css/ficha2.css', 'css/cuenta2.css', 'css/macro.css', 'fonts/Geist_400Regular.woff2', 'fonts/Geist_500Medium.woff2', 'fonts/Geist_600SemiBold.woff2', 'fonts/Geist_700Bold.woff2', 'fonts/GeistMono_400Regular.woff2', 'fonts/GeistMono_500Medium.woff2', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/favicon-32.png',
   'js/datos.js', 'js/banco.js', 'js/plan.js', 'js/modulos.js', 'js/bienestar.js', 'js/vistas.js', 'js/lumbar.js', 'js/rutinas.js', 'js/rehabdep.js', 'js/hombro.js', 'js/tobillo.js', 'js/servidor.js',
   'js/fase1.js', 'js/revision.js', 'js/bancoui.js', 'js/exportar.js', 'js/vivo.js', 'js/chequeo.js', 'js/panel.js', 'js/push.js', 'js/offline.js', 'js/movil.js', 'js/hoy.js', 'js/adherencia.js', 'js/portal.js', 'js/frases.js', 'js/portada.js', 'js/acceso.js', 'js/tabata.js', 'js/recepcion.js', 'js/evaluacion.js', 'js/mascota.js', 'js/deportes.js', 'js/panel2.js', 'js/editor.js', 'js/mascota2.js', 'js/panel3.js', 'js/adherencia2.js', 'js/consentimiento.js', 'js/ajustes.js', 'js/fisios.js', 'js/domicilio.js', 'js/pdfapex.js', 'js/casa.js', 'js/racha.js', 'js/sincro.js', 'js/acceso2.js', 'js/invitacion.js', 'js/seguimiento.js', 'js/editor2.js', 'js/avances.js', 'js/sinred.js', 'js/atras.js', 'js/inicio.js', 'js/ficha2.js', 'js/macro.js', 'js/cambiocuenta.js', 'js/guia.js', 'js/quieta.js', 'js/intermitente.js'];
+// El PDF ya no se carga al abrir la app: se guarda en segundo plano para que funcione sin internet.
+const PDF_LIB = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
 const CDN = /^(https:\/\/(cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com))\//;
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(V).then(c => Promise.all(CORE.map(u => c.add(new Request(u, {cache: 'reload'})).catch(() => null)))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(V).then(c => { c.add(PDF_LIB).catch(() => null); return Promise.all(CORE.map(u => c.add(new Request(u, {cache: 'reload'})).catch(() => null))); }).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));

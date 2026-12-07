@@ -19,6 +19,7 @@ const apxClean = t => String(t ?? '').replace(/→/g, 'a').replace(/\s+/g, ' ').
 const apxPad = n => String(n).padStart(2, '0');
 
 async function apxPDF(D){
+  await cargarPDF();
   if(!window.jspdf){ toast('No se pudo cargar el generador de PDF.'); return null; }
   const fonts = await apxLoadFonts();
   const doc = new jspdf.jsPDF({unit: 'pt', format: 'letter'});

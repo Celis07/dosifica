@@ -15,6 +15,7 @@ function accRowHTML(){
   const a = ACC.id===curId ? ACC : {link:'', busy:'', msg:'', kind:''};
   return `<div class="accbox">
     <div class="acc-h">Acceso de ${esc(st.nombre||'el deportista')}</div>
+    <p class="small" style="margin:2px 0 8px">Entra con el correo <b>${esc(email)}</b>. Si no es el suyo, corrígelo en Datos.</p>
     <div class="actions" style="margin:0">
       <button type="button" id="accMail"${a.busy?' disabled':''}>${a.busy==='mail'?'Enviando…':'Enviar correo de acceso'}</button>
       <button type="button" class="dark" id="accLink"${a.busy?' disabled':''}>${a.busy==='link'?'Generando…':(a.link?'Generar otro enlace':'Crear enlace para enviar')}</button>

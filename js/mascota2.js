@@ -99,8 +99,8 @@ renderHome = function(){
     const p = patients.find(x => x.id === b.dataset.fxopen); if(!p) return;
     const n = mkRachaDe(p); if(!n) return;
     const sx = p.st?.pf?.sexo, m = sx === 'm' ? 'nutria' : sx === 'h' ? 'pesi' : null;
-    const tgt = b.querySelector('.fx-bdg, .fx-when');
-    const html = `<span class="mk-pr ${mkVars}" title="Racha: ${n} ${n === 1 ? 'día' : 'días'} con chequeo o sesión (los descansos no la rompen)">${m ? MASC[m].svg(n >= 3 ? 'feliz' : 'normal') : ''}<b>${n}</b></span>`;
+    const tgt = b.querySelector('.fx-bdg, .fx-when, .chev, svg:last-child');
+    const html = `<span class="mk-pr ${mkVars}" aria-label="Racha de ${n} ${n === 1 ? 'día' : 'días'}" title="Racha: ${n} ${n === 1 ? 'día' : 'días'} con chequeo o sesión (los descansos no la rompen)">${m ? MASC[m].svg(n >= 3 ? 'feliz' : 'normal') : ''}<span class="mk-prn"><b>${n}</b><small>${n === 1 ? 'día' : 'días'}</small></span></span>`;
     tgt ? tgt.insertAdjacentHTML('beforebegin', html) : b.insertAdjacentHTML('beforeend', html);
   });
   return r;

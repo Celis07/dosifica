@@ -17,7 +17,7 @@ const CORS = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 const out = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { ...CORS, "Content-Type": "application/json" } });
-const DIAS = 7;
+const DIAS = 2;   // 48 horas: es una llave sin nombre, mejor que viva poco
 const NO_SIRVE = "Este enlace ya se usó o venció. Pídele uno nuevo a tu fisioterapeuta.";
 const SIN_SESION = "Tu correo quedó guardado, pero no se pudo abrir la sesión. Entra con “Entrar con el código de tu correo” usando ese correo.";
 

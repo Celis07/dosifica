@@ -72,6 +72,7 @@ function cfPDF(nom){
 async function cfCompartir(nom){
   if(nom === undefined) nom = st.nombre || '';
   const nombre = 'Consentimiento ' + (nom || 'fisioterapia') + '.pdf';
+  if(!(await cargarPDF())){ toast('No se pudo cargar el generador de PDF. Revisa tu conexión.'); return; }
   const blob = cfPDF(nom).output('blob'), file = new File([blob], nombre, {type: 'application/pdf'});
   try{
     if(navigator.canShare && navigator.canShare({files: [file]})){ await navigator.share({files: [file], title: 'Consentimiento informado', text: cfMsgWA(nom)}); return; }

@@ -80,7 +80,7 @@ body.fx button,body.fx input,body.fx select,body.fx textarea{font-family:var(--t
 .fx-hd h1{font-size:32px}
 /* etiquetas en mono mayúscula */
 .fx-eye,.fx-lk,body.fx h3.sec,body.fx .hsec,body.fx table.pl th,body.fx table.data th,body.fx .kpi span,body.fx legend,body.fx .brand .sig{
-  font-family:var(--t-mono)!important;font-size:11px!important;font-weight:500!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:var(--t-mut)!important}
+  font-family:var(--t-mono)!important;font-size:12px!important;font-weight:500!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:var(--t-mut)!important}
 body.fx h3.sec,body.fx .hsec{margin-top:6px}
 .fx-lk{color:var(--fx-live2)!important}
 /* cifras grandes */
@@ -140,13 +140,13 @@ body.ath2b{background:var(--t-bg)}
 #athleteApp.ath2 .ap-hero .ap-avatar{background:rgba(255,255,255,.12);color:var(--t-onDark)}
 #athleteApp.ath2 .ap-hero .ap-dot{width:12px;height:12px;border-radius:6px}
 #athleteApp.ath2 .ap-hero .ap-dot svg{display:none}
-.ap-date,#athleteApp.ath2 .ap-date{font-family:var(--t-mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.ap-date,#athleteApp.ath2 .ap-date{font-family:var(--t-mono);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
 #athleteApp.ath2 .ap-state h1,#athleteApp.ath2 .ap-page h1{font-weight:600;letter-spacing:-.03em}
 #athleteApp.ath2 .ap-state h1{font-size:32px;color:var(--t-onDark)}
 #athleteApp.ath2 .ap-page h1{font-size:32px}
 /* etiquetas */
 #athleteApp.ath2 .ap-sec>h2,#athleteApp.ath2 .ap-sec>h3,#athleteApp.ath2 .ap-sec>header h2,#athleteApp.ath2 .hsec,#athleteApp.ath2 h3.sec{
-  font-family:var(--t-mono)!important;font-size:11px!important;font-weight:500!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:var(--t-mut)!important}
+  font-family:var(--t-mono)!important;font-size:12px!important;font-weight:500!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:var(--t-mut)!important}
 /* tarjetas y botones */
 .ap-card{border-radius:20px}
 #athleteApp.ath2 .ap-btn{border-radius:14px}
@@ -161,7 +161,7 @@ body.ath2b{background:var(--t-bg)}
 @media (prefers-color-scheme:dark){#athleteApp.ath2{--po-w:var(--t-card);--po-l:var(--t-mut);--po-ses:var(--t-acc);--po-ses-t:color-mix(in srgb,var(--t-acc) 20%,transparent);--po-chk:var(--t-ink);--po-chk-t:color-mix(in srgb,var(--t-ink) 14%,transparent);--po-ses-ink:var(--t-acc);--po-chk-ink:var(--t-ink);--po-q:var(--t-chip)}}
 .ad-rings .ad-val.chk{stroke:var(--t-ink)} .ad-l i.chk{background:var(--t-ink)}
 @media (prefers-color-scheme:dark){.ad-rings .ad-val.chk,.ad-l i.chk{stroke:var(--t-ink);background:var(--t-ink)}}
-.po-l{font-family:var(--t-mono);font-size:11px!important;font-weight:500!important;letter-spacing:.06em;text-transform:uppercase}
+.po-l{font-family:var(--t-mono);font-size:12px!important;font-weight:500!important;letter-spacing:.06em;text-transform:uppercase}
 .po-ht b{font-weight:600;letter-spacing:-.01em}
 #athleteApp.ath2 .po-hero .po-l{color:var(--t-onDarkMut)}
 
@@ -237,7 +237,7 @@ body.fx .sg-acts button,body.fx .sg-x{border:0;background:transparent;padding:0;
 .sg-hr>div{display:flex;flex-direction:column;gap:2px;min-width:0}
 .sg-hr b{font-size:14px;font-weight:600} .sg-hr span{font-size:12.5px;color:var(--t-mut)}
 body.fx .sg-hr button{border:0;border-radius:10px;min-height:40px;padding:0 14px;background:var(--t-chip);color:var(--t-ink);font:inherit;font-size:13.5px;font-weight:600;flex:none}
-.sg-h{font-family:var(--t-mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--t-mut);margin:0}
+.sg-h{font-family:var(--t-mono);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--t-mut);margin:0}
 .sg-home{margin-top:14px}
 
 /* ---------- Sin conexión en el panel del fisio ---------- */
@@ -336,3 +336,11 @@ body.fx .day.editing .xbtn{border:0;border-radius:10px;background:var(--t-rS);co
 .rsp-av>div{display:flex;gap:8px}
 .rsp-av button{min-height:44px;padding:0 16px;border-radius:12px;font-weight:600}
 .rsp-av button.pri{background:var(--fx-ink,var(--ink));color:var(--fx-w,#fff);border:0}
+/* Etiquetas pequeñas iguales en toda la app (dic 2026): mono, mayúscula, 12 px, gris.
+   Antes unas salían en mono y otras en letra normal según la pantalla. */
+.po-l,.po-date,#athleteApp.ath2 .po-date,.ap-date,#athleteApp.ath2 .ap-date,.fx-eye{
+  font-family:var(--t-mono)!important;font-size:12px!important;font-weight:500!important;letter-spacing:.06em!important;text-transform:uppercase!important}
+.po-l,.po-date,.ap-date,.fx-eye{color:var(--t-mut)}
+#athleteApp.ath2 .po-hero .po-l{color:var(--t-onDarkMut)}
+/* chequeo pendiente: el ícono con el color de acción (antes gris sobre gris, casi invisible en modo oscuro) */
+#athleteApp.ath2 .po-hero.s-n .po-dot{background:var(--h-act);color:var(--h-on-act)}

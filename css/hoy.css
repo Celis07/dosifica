@@ -116,7 +116,7 @@ body.ath2b{background:#F2F2F7}
 .ap-xn{font-size:16px;line-height:1.3}
 .ap-xs{font-size:14px;line-height:1.35;color:var(--h-2)}
 .ap-xs.ap-warn{color:var(--h-y-txt);font-weight:500}
-.ap-ter{display:inline-block;margin-right:6px;padding:1px 6px;border-radius:6px;background:var(--h-fill);font-size:11px;font-weight:600;vertical-align:2px}
+.ap-ter{display:inline-block;margin-right:6px;padding:1px 6px;border-radius:6px;background:var(--h-fill);font-size:12px;font-weight:600;vertical-align:2px}
 .ap-xd{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none;text-align:right;max-width:42%}
 .ap-xd b{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
 .ap-xd span{font-size:14px;color:var(--h-2)}
@@ -143,7 +143,7 @@ body.ath2b{background:#F2F2F7}
 
 /* ---------- Barra de pestañas ---------- */
 .ap-tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px max(8px,calc((100% - 600px) / 2)) calc(4px + env(safe-area-inset-bottom,0px));background:var(--h-bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--h-sep)}
-#athleteApp.ath2 .ap-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:50px;padding:0;border:0;border-radius:0;background:transparent;color:var(--h-3);font-size:10px;font-weight:500;letter-spacing:.01em}
+#athleteApp.ath2 .ap-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:50px;padding:0;border:0;border-radius:0;background:transparent;color:var(--h-3);font-size:11px;font-weight:500;letter-spacing:.01em}
 #athleteApp.ath2 .ap-tabs button[aria-current="page"]{color:var(--h-ink);font-weight:600}
 
 /* ---------- Componentes heredados dentro del portal ---------- */
@@ -322,7 +322,7 @@ body.ath2b #live .lvopt{font-size:13px;font-weight:500;color:var(--muted);margin
 .px-fig{margin:0;display:flex;flex-direction:column;gap:4px}
 .px-fig svg{display:block;overflow:visible}
 .px-grid{stroke:var(--h-sep);stroke-width:1;opacity:.6}
-.px-tick{fill:var(--h-2);font-size:11px;font-variant-numeric:tabular-nums}
+.px-tick{fill:var(--h-2);font-size:12px;font-variant-numeric:tabular-nums}
 .px-line{fill:none;stroke:var(--h-ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .px-dot{fill:var(--h-ink);stroke:var(--h-card);stroke-width:2}
 .px-hit{fill:transparent;cursor:pointer;outline:none}
@@ -407,6 +407,7 @@ body.ath2b #live .lvopt{font-size:13px;font-weight:500;color:var(--muted);margin
 #athleteApp.ath2 .po-plain{min-height:44px;border:0;border-radius:12px;background:transparent;color:var(--h-ink);font-size:16px;font-weight:500;padding:0 12px}
 #athleteApp.ath2 .po-del{color:var(--h-r-txt)}
 .po-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.po-grid>:nth-child(3):last-child{grid-column:1 / -1;min-height:0}
 #athleteApp.ath2 .po-sq{min-height:150px;justify-content:space-between}
 .po-rings{display:block}
 .po-rings circle{fill:none;stroke-width:13;stroke-linecap:round}
@@ -446,3 +447,5 @@ body.ath2b #live .lvopt{font-size:13px;font-weight:500;color:var(--muted);margin
 
 .av-inst ol{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
 .av-inst p{margin:0}
+.po-s2{display:flex;flex-direction:column;gap:2px} .po-s2>span{white-space:nowrap} .po-s2 b{font-variant-numeric:tabular-nums}
+#athleteApp.ath2 .po-s b.chk{display:inline;margin:0;font-size:inherit;gap:0}   /* chocaba con la clase .chk de las casillas */

@@ -2,7 +2,7 @@
    Cuenta → Herramientas → "Guía de Ápex". Explica todas las funciones del panel y de la app del usuario.
    REGLA: cada cambio en la app actualiza esta guía en el mismo cambio (ver CLAUDE.md) y la fecha GUIA_FECHA.
    Se carga de último: su envoltorio de renderHome reemplaza la página de Cuenta mientras la guía está abierta. */
-const GUIA_FECHA = '6 de diciembre de 2026';
+const GUIA_FECHA = '7 de diciembre de 2026';
 const GUIA = [
   {t: 'Primeros pasos', h: `
     <p>Ápex tiene dos caras: tu <b>panel de fisio</b>, donde creas y ajustas los planes, y la <b>app del usuario</b>, donde cada persona ve su plan, hace su chequeo diario y registra sus sesiones.</p>
@@ -14,16 +14,18 @@ const GUIA = [
     <p><b>Inicio</b> (lo de hoy y lo que requiere atención), <b>Usuarios</b> (tu lista), <b>En vivo</b> (para cuando la persona está contigo) y <b>Cuenta</b> (herramientas y ajustes). En el celular van abajo; en el computador, a la izquierda.</p>
     <p>El panel sigue el tema de tu celular: claro u oscuro.</p>`},
   {t: 'Inicio', h: `
-    <ul><li><b>Cómo llegan hoy:</b> el color del chequeo de cada persona (verde, amarillo o rojo).</li>
-    <li><b>Requiere atención:</b> alertas de dolor, chequeos en rojo, solicitudes de cambio, videos de técnica por revisar, mensajes sin leer, adherencia baja (menos de 60 % en 2 semanas, con los motivos que dio la persona) y planes que están por vencer.</li>
+    <ul><li><b>Cómo llegan hoy:</b> cuántas personas están en verde, amarillo, rojo o sin chequeo, y cuántas estuvieron activas en los últimos 7 días. Toca un color para ver quiénes son.</li>
+    <li><b>Requiere atención</b> (justo debajo): una sola lista con <b>una fila por persona</b> y todos sus motivos juntos, ordenada por urgencia (rojo, amarillo, mensajes y videos, lo demás). Incluye alertas de dolor, chequeos en rojo o amarillo, solicitudes de cambio, videos de técnica por revisar, mensajes sin leer, adherencia baja (menos de 60 % en 2 semanas, con los motivos que dio la persona) y planes que están por vencer.</li>
     <li><b>Sin abrir su plan nuevo:</b> quien no ha abierto el plan 48 horas después de que lo publicaste o cambiaste. Toca el nombre para abrir su ficha y escribirle. Si tienes las notificaciones activas, también te llega un aviso al celular (una vez por cada versión del plan).</li>
-    <li><b>Respaldo semanal:</b> si pasaron 7 días desde tu último respaldo aparece el aviso con "Descargar" (o "Hoy no").</li>
-    <li><b>Próximo torneo</b> y accesos rápidos a Bienestar en vivo e Intervalos.</li>
+    <li><b>Bienestar en vivo</b> y el <b>próximo torneo</b> (solo aparece si hay uno agendado).</li>
+    <li><b>Respaldo semanal:</b> si pasaron 7 días desde tu último respaldo aparece al final el aviso con "Descargar" (o "Hoy no").</li>
+    <li>Tu mascota te saluda solo cuando nadie está en rojo ni amarillo.</li>
     <li>Cuando alguien cumple su semana te aparece el aviso para que le mandes un mensaje corto de refuerzo.</li></ul>
     <div class="gu-tip">La campana te muestra las alertas de dolor en tiempo real. Si activas las notificaciones en Cuenta, también te llegan al celular.</div>`},
   {t: 'Usuarios y la ficha', h: `
     <h4>Lista de usuarios</h4>
-    <ul><li>Ordenada por la última vez que abriste cada ficha, en todos tus dispositivos. Tiene buscador y filtros.</li>
+    <ul><li><b>Lista de usuarios:</b> debajo de cada nombre va lo pendiente en palabras ("1 mensaje", "alerta de dolor") o, si no hay nada, cuándo entrenó. A la derecha, su racha en días y el número de pendientes.</li>
+    <li>Ordenada por la última vez que abriste cada ficha, en todos tus dispositivos. Tiene buscador y filtros.</li>
     <li>El color de cada tarjeta indica rojo (alerta de dolor sin revisar o chequeo en rojo), amarillo o verde según el chequeo del día, y blanco si no hizo chequeo o no tiene acceso a la app. Se actualiza cada 3 minutos.</li>
     <li>"Nuevo usuario" crea una ficha vacía.</li></ul>
     <h4>Cabecera de la ficha</h4>
@@ -31,7 +33,7 @@ const GUIA = [
     <li>A la vista quedan <b>Publicar</b>, <b>Mensaje</b> y <b>Bienestar</b>. <b>Solicitudes</b> solo aparece si hay pendientes.</li>
     <li>En el menú <b>⋯</b>: Guardar, Enviar acceso a la app, Duración del plan, Restablecer plan base (pide confirmación) y otras acciones. La ficha se guarda sola.</li>
     <li>Etiquetas como "Visto" te dicen si la persona ya vio la última versión de su plan.</li>
-    <li><b>Enviar acceso a la app:</b> si la ficha no tiene correo, toca <b>Crear enlace de registro</b> y mándalo por WhatsApp. La persona abre el enlace, escribe su propio correo, acepta el consentimiento y crea su contraseña. El enlace sirve una sola vez, vence en 7 días y crear otro anula el anterior. Si ya tienes su correo, puedes escribirlo tú y enviarle el enlace de acceso de siempre.</li></ul>
+    <li><b>Enviar acceso a la app:</b> si la ficha no tiene correo, toca <b>Crear enlace de registro</b> y mándalo por WhatsApp. La persona abre el enlace, escribe su propio correo, acepta el consentimiento y crea su contraseña. El enlace sirve una sola vez, vence en 48 horas y crear otro anula el anterior. Después, en la misma tarjeta ves el correo con el que quedó registrada la persona. Si ya tienes su correo, puedes escribirlo tú y enviarle el enlace de acceso de siempre.</li></ul>
     <h4>Secciones (pestañas de la ficha)</h4>
     <p><b>Resumen</b>, <b>Plan</b>, <b>Sesiones</b> y <b>Torneos</b>. Con el lápiz junto al nombre abres <b>Datos</b>, donde están la historia clínica, la evaluación y el consentimiento.</p>`},
   {t: 'Datos, historia y evaluación', h: `
@@ -105,7 +107,7 @@ const GUIA = [
     <li><b>Cambiar a mi cuenta de usuario</b> (solo administrador): pasas a tu propia cuenta de usuario con un toque y vuelves desde "Mi fisio → Volver a mi panel de fisio". La primera vez pide la contraseña de esa cuenta. Lo que registres ahí queda guardado de verdad en tu perfil de usuario. Al cerrar sesión, el celular olvida las dos sesiones.</li></ul>`},
   {t: 'Lo que ve el usuario', h: `
     <ul><li><b>Al entrar la primera vez:</b> consentimiento, luego crea su contraseña y entra.</li>
-    <li><b>Inicio:</b> estado del día con su sesión y el botón para entrenar, semana, torneo o fase, récord, racha, su meta personal, mensaje sin leer y la lección del día.</li>
+    <li><b>Inicio:</b> pocos bloques y en orden: estado del día con su sesión y el botón para entrenar, tu mensaje sin leer (si hay), semana y racha, el próximo torneo y su récord (solo cuando existen) y su meta personal. La fase del plan se ve en "Mi plan".</li>
     <li><b>Hoy:</b> franja del color del chequeo que explica qué cambió en el plan, y la sesión con un solo botón.</li>
     <li><b>Modo en vivo:</b> ejercicio por ejercicio, series con un toque, peso con − / + que arranca con el último que usó en ese ejercicio (las reps arrancan con las del plan), descanso automático, relojes de AMRAP y EMOM, y RPE al final. Puedes desactivarlo por persona.</li>
     <li><b>Mi plan</b>, <b>Progreso</b> (hitos, gráficas, récords y logros), <b>Aprende</b> (sus ejercicios con video y lecciones cortas) y <b>Mi fisio</b> (chat, solicitudes y videos).</li>

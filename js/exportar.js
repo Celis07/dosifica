@@ -1,6 +1,7 @@
 /* ===================== PDF ===================== */
 const clean = t => String(t??'').replace(/≥/g,'>=').replace(/≤/g,'<=').replace(/→/g,'->').replace(/×/g,'x').replace(/[–—]/g,'-').replace(/≈/g,'~').replace(/·/g,'-').replace(/[“”]/g,'"');
 async function pdf(){
+  await cargarPDF();
   if(!window.jspdf){ toast('No se pudo cargar el generador de PDF.'); return; }
   const key=pkey(st), P0=P[key], ph=P0.phases[phaseIdx(st)], days=applyMeso(baseWeek(st).days, st), m=mesoWeek(st);
   const doc=new jspdf.jsPDF({unit:'mm',format:'a4'}); const W=210, H=297, M=14; let y=0;
@@ -71,72 +72,4 @@ async function pdf(){
   try{
     saveBlob(blob, fname); toast('PDF listo');
   }catch(e){ if(e?.code!=='declined') toast('No se pudo descargar el PDF.'); }
-}
-
-
-/* ===================== EXCEL ===================== */
-async function excel(){
-  if(!window.XLSX){ toast('No se pudo cargar el generador de Excel.'); return; }
-  const key=pkey(st), P0=P[key], i=phaseIdx(st), ph=P0.phases[i], days=applyMeso(baseWeek(st).days, st), m=mesoWeek(st);
-  const COLOR={act:'#3D8A6A',neuro:'#6B42B8',central:'#CC4D2C'};
-  // Hoja 1: plan en formato tabla
-  const rows=[['Día','Bloque','Formato del bloque','Color del bloque','Ejercicio','Lado','Terapia','Series','Reps','Carga','Nota','Clave técnica','Video']];
-  days.forEach(d=>d.segs.forEach(sg=>sg.rows.forEach(r=>{
-    rows.push([d.name, SEGS[sg.type]||sg.type, fmtLabel(sg.fmt)||'Series', (sg.fmt&&sg.fmt.t==='inter')?'#A07828':(COLOR[sg.type]||''), r.e, r.lado||'', r.ter?'Sí':'', r.s, r.r, r.c, r.n, cueOf(r.e), videoOf(r.e)]);
-  })));
-  const ws1=XLSX.utils.aoa_to_sheet(rows);
-  ws1['!cols']=[{wch:8},{wch:16},{wch:26},{wch:11},{wch:42},{wch:11},{wch:8},{wch:8},{wch:22},{wch:12},{wch:50},{wch:45},{wch:30}];
-  ws1['!autofilter']={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:rows.length-1,c:12}})};
-  // Hoja 2: datos del deportista y de la fase
-  const crit = ph.next.map(id=>{ const v=critVal(id,st); return [CR[id].t, v===true?'Cumple':v===false?'No cumple':'Sin dato']; });
-  const info=[
-    ['Campo','Valor'],
-    ['Fisioterapeuta','Manuel Celis'],
-    ['Deportista', st.nombre||''],
-    ['Deporte', st.deporte||''],
-    ['Módulo', MODULOS[modOf(st)]],
-    ['Condición o perfil', subLabel(st,P0)],
-    ['Rodilla', isRod(st)?(st.lado==='der'?'Derecha':'Izquierda'):'—'],
-    ['Fase', ph.name],
-    ['Objetivo de la fase', ph.goal],
-    ['Semana del plan', num(st.semPlan)||1],
-    ['Tipo de semana', `${m.l} — ${m.d}`],
-    ['Torneos', tourns(st).map(t=>`${t.p} · ${t.n||'Torneo'} · ${t.f}`).join(' | ')||'—'],
-    ['Días por semana', days.length],
-    [isRod(st)?'Regla de dolor':'Regla de dolor (si hay molestias)','Dolor ≤ 3/10 y vuelta a basal a las 24 h → progresar. 4–5/10 → mantener. Más de 5/10 o peor al día siguiente → bajar carga.'],
-    ['Escala de carga','RPE 8 = podría hacer 2 repeticiones más; RPE 7 = 3 más.'],
-    ['Evitar en esta fase', ph.avoid||''],
-    ['Notas', st.notas||''],
-    [],
-    [ph.nextLabel,'Estado'],
-    ...crit
-  ];
-  const ws2=XLSX.utils.aoa_to_sheet(info); ws2['!cols']=[{wch:28},{wch:90}];
-  // Hoja 3: guía de diseño para Claude Design
-  const guide=[
-    ['Elemento','Valor'],
-    ['Fondo','#F0EEE9 (crema)'],
-    ['Barra lateral y acento','#CC4D2C (coral)'],
-    ['Cabecera de día','#24231F (oscuro), texto blanco'],
-    ['Tipografía de títulos','Oswald, mayúsculas'],
-    ['Tipografía de texto','DM Sans'],
-    ['Columnas de la tabla','Ejercicio / Lado / Series / Reps / Carga / Nota'],
-    ['Bloques','Activación, Neuro y Bloque central en cada día; [T] = terapia'],
-    ['Bloque intermitente','#A07828 (dorado)'],
-    ['Días','Día 1, Día 2… sin fechas'],
-    ['Insignia','SEMANA '+(num(st.semPlan)||1)],
-    [],
-    ['Bloque','Color'],
-    ...Object.keys(COLOR).map(k=>[SEGS[k], COLOR[k]])
-  ];
-  const ws3=XLSX.utils.aoa_to_sheet(guide); ws3['!cols']=[{wch:30},{wch:50}];
-  const wb=XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws1, 'Plan');
-  XLSX.utils.book_append_sheet(wb, ws2, 'Deportista y fase');
-  XLSX.utils.book_append_sheet(wb, ws3, 'Guía de diseño');
-  const buf=XLSX.write(wb,{bookType:'xlsx',type:'array'});
-  const fname=`Plan ${isRod(st)?'rodilla':modOf(st)} - ${(st.nombre||'deportista').replace(/[^\p{L}\p{N} _-]/gu,'')} - semana ${num(st.semPlan)||1}.xlsx`;
-  try{
-    saveBlob(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), fname); toast('Excel listo');
-  }catch(e){ if(e?.code!=='declined') toast(e?.code==='extension_not_enabled'?'La descarga de Excel no está habilitada en esta vista.':'No se pudo descargar el Excel.'); }
 }

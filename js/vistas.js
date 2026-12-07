@@ -346,7 +346,6 @@ $('#out').addEventListener('click', async e=>{
   let b;
   if(q('#bSave')) return save(false);
   if(q('#bPdf')) return pdf();
-  if(q('#bXls')) return excel();
   if((b=q('[data-dedit]'))){ const d=+b.dataset.dedit; if(editMode) await save(true); editMode=true; editDay=d; subOpen=null; logOpen=null; if(typeof FX!=='undefined') FX.dayOpen.add(d); render();
     document.querySelector(`section.day[data-day="${d}"]`)?.scrollIntoView({block:'start'}); return; }
   if((b=q('[data-dsave]'))){ const d=+b.dataset.dsave; editMode=false; editDay=null; if(!st.rev) st.rev={}; st.rev[planKey(st)]=true; markDirty(); render();

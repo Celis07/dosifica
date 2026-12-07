@@ -61,7 +61,7 @@ function fxGo(tab){
 /* ---------- Pantallas de pestaña (en #home) ---------- */
 function fxInfos(){ return patients.map(p => { try{ return patInfo(p); }catch(e){ return null; } }).filter(Boolean); }
 function fxInicio(){
-  const infos = fxInfos(), hoy = new Date().toLocaleDateString('es-CO', {weekday: 'long', day: 'numeric', month: 'long'});
+  const infos = fxInfos(), hoy = new Date().toLocaleDateString('es-CO', {weekday: 'long', day: 'numeric', month: 'long'}).replace(',', '');
   const cnt = {g: 0, y: 0, r: 0, n: 0}; infos.forEach(i => cnt[i.ds.k]++);
   const resp = cnt.g + cnt.y + cnt.r, hot = infos.filter(i => i.ds.k === 'r' || i.ds.k === 'y').sort((a, b) => b.score - a.score).slice(0, 3);
   const nMsg = fxSum(unreadBy), nReq = fxSum(pendingBy), nVid = fxSum(tecPendBy), act = infos.filter(i => i.sm.last && i.sm.last >= daysAgo(7)).length;
@@ -76,32 +76,33 @@ function fxInicio(){
   infos.filter(i => i.inact).forEach(i => att.push({k: 'n', pid: i.p.id, t: i.p.nombre, d: `Sin registrar sesión desde ${hace(i.sm.last)}`, v: 'ses'}));
   infos.filter(i => !i.consent).forEach(i => att.push({k: 'n', pid: i.p.id, t: i.p.nombre, d: typeof consentOld !== 'undefined' && consentOld[i.p.id] ? 'Consentimiento por actualizar a la versión nueva' : 'Falta consentimiento informado', v: 'datos'}));
   if(typeof fxAttExtra === 'function') att.push(...fxAttExtra(infos));
+  // chequeo del día en rojo o amarillo (antes salía en una lista aparte y repetía personas)
+  infos.filter(i => i.ds.k === 'r' || i.ds.k === 'y').forEach(i => att.push({k: i.ds.k, pid: i.p.id, t: i.p.nombre, d: 'Chequeo: ' + (i.ds.t.replace(/^Chequeo en (rojo|amarillo): ?/, '') || ST_L[i.ds.k]).toLowerCase(), v: 'ses'}));
+  // una fila por persona, con todos sus motivos; el color es el más urgente
+  const PRI = {r: 0, y: 1, b: 2, n: 3}, porP = {};
+  att.forEach(a => { const g = porP[a.pid]; if(!g){ porP[a.pid] = Object.assign({ds: [a.d]}, a); return; }
+    if(!g.ds.includes(a.d)) g.ds.push(a.d); if(PRI[a.k] < PRI[g.k]){ g.k = a.k; g.v = a.v; } if(a.ok && !g.ok) g.ok = a.ok; });
+  const filas = Object.values(porP).map(g => Object.assign(g, {d: g.ds.join(' · ')})).sort((a, b) => PRI[a.k] - PRI[b.k]);
   const nom = (fisioNombre || '').split(' ')[0];
   return `<div class="fx-page">
     <header class="fx-hd"><div><span class="fx-eye">${esc(hoy)}</span><h1>${nom ? 'Hola, ' + esc(nom) : 'Inicio'}</h1></div>
       <button type="button" class="fx-avb" data-fxtab2="cuenta" aria-label="Mi cuenta">${esc(fxIni(fisioNombre || (me && me.email) || 'F'))}</button></header>
 
     <section class="fx-w fx-today">
-      <div class="fx-wh"><b>Cómo llegan hoy</b><span>${resp} de ${infos.length} respondieron</span></div>
+      <div class="fx-wh"><b>Cómo llegan hoy</b><span>${resp} de ${infos.length} respondieron · ${act} activos en 7 días</span></div>
       <div class="fx-sem">${[['g', 'Verde'], ['y', 'Amarillo'], ['r', 'Rojo'], ['n', 'Sin chequeo']].map(([k, l]) => `<button type="button" class="fx-s ${k}" data-fxf="st-${k}"><b>${cnt[k]}</b><span>${l}</span></button>`).join('')}</div>
-      ${hot.map(i => `<button type="button" class="fx-hot" data-fxopen="${esc(i.p.id)}"><i class="fx-d ${i.ds.k}"></i><span><b>${esc(i.p.nombre)}</b> <em>· ${esc(i.ds.t.replace(/^Chequeo en (rojo|amarillo): ?/, '') || ST_L[i.ds.k])}</em></span>${FX_I.chev}</button>`).join('')}
     </section>
 
-    <div class="fx-grid">
-      <button type="button" class="fx-w fx-tile" data-fxf="msg"><span class="fx-ic c-msg">${FX_I.msg}</span><b>${nMsg}</b><span>Mensajes sin leer</span></button>
-      <button type="button" class="fx-w fx-tile" data-fxf="req"><span class="fx-ic c-req">${FX_I.req}</span><b>${nReq}</b><span>Solicitudes de cambio</span></button>
-      <button type="button" class="fx-w fx-tile" data-fxf="vid"><span class="fx-ic c-vid">${FX_I.vid}</span><b>${nVid}</b><span>Videos de técnica</span></button>
-      <button type="button" class="fx-w fx-tile" data-fxf="todos"><span class="fx-ic">${FX_I.pacientes}</span><b>${act}<small>/${infos.length}</small></b><span>Activos (7 días)</span></button>
-    </div>
+
+    <section class="fx-sec"><h2>Requiere atención</h2>
+      ${filas.length ? `<div class="fx-list">${filas.slice(0, 10).map(a => `<div class="fx-row"><button type="button" class="fx-rb" data-fxopen="${esc(a.pid)}" data-fxv="${a.v}"><i class="fx-d ${a.k}"></i><span class="fx-rt"><b>${esc(a.t)}</b><span>${esc(a.d)}</span></span>${a.ok ? '' : FX_I.chev}</button>${a.ok ? `<button type="button" class="fx-ok" data-fxok="${esc(a.ok)}">Revisada</button>` : ''}</div>`).join('')}</div>`
+        : '<p class="fx-empty">Nada pendiente. Aquí verás alertas de dolor, solicitudes, mensajes y videos por revisar.</p>'}
+    </section>
 
     <button type="button" class="fx-w fx-live" data-fx="rcp"><span class="fx-lt"><span class="fx-lk">En vivo</span><b>Bienestar antes de entrenar</b><span>${preHoy.length ? `${preHoy.length} hoy` : 'Para quien entrena contigo hoy'}</span></span><span class="fx-play">${FX_I.play}</span></button>
 
-    <div class="fx-w fx-small"><span class="fx-ic c-tor">${FX_I.trophy}</span><span><b>${tor1 ? 'Próximo torneo · ' + esc(fmtD(tor1.f)) : 'Sin torneos próximos'}</b><span>${tor1 ? `${esc(tor1.n || 'Torneo')}${torN > 1 ? ` · ${torN} deportistas` : ` · ${esc((tor1.p || '').split(' ')[0])}`}` : 'Agrégalos en el Calendario de cada deportista'}</span></span></div>
+    ${tor1 ? `<div class="fx-w fx-small"><span class="fx-ic c-tor">${FX_I.trophy}</span><span><b>${tor1 ? 'Próximo torneo · ' + esc(fmtD(tor1.f)) : 'Sin torneos próximos'}</b><span>${tor1 ? `${esc(tor1.n || 'Torneo')}${torN > 1 ? ` · ${torN} deportistas` : ` · ${esc((tor1.p || '').split(' ')[0])}`}` : 'Agrégalos en el Calendario de cada deportista'}</span></span></div>` : ''}
 
-    <section class="fx-sec"><h2>Requiere atención</h2>
-      ${att.length ? `<div class="fx-list">${att.slice(0, 8).map(a => `<div class="fx-row"><button type="button" class="fx-rb" data-fxopen="${esc(a.pid)}" data-fxv="${a.v}"><i class="fx-d ${a.k}"></i><span class="fx-rt"><b>${esc(a.t)}</b><span>${esc(a.d)}</span></span>${a.ok ? '' : FX_I.chev}</button>${a.ok ? `<button type="button" class="fx-ok" data-fxok="${esc(a.ok)}">Revisada</button>` : ''}</div>`).join('')}</div>`
-        : '<p class="fx-empty">Nada pendiente. Aquí verás alertas de dolor, solicitudes, mensajes y videos por revisar.</p>'}
-    </section>
   </div>`;
 }
 const FX_F = [['todos', 'Todos'], ['att', 'Atención'], ['msg', 'Mensajes'], ['req', 'Solicitudes'], ['vid', 'Videos'], ['rodilla', 'Rehab'], ['deporte', 'Deporte'], ['salud', 'Salud']];
@@ -124,6 +125,16 @@ function fxCorto(s){
     return P[pkey(s)].label.replace(/ \(.*\)$/, '');
   }catch(e){ return ''; }
 }
+/* Segunda línea de cada usuario: lo pendiente en palabras o, si no hay nada, cuándo entrenó (antes eran números sueltos) */
+function fxQue(i, n, v){
+  const q = [];
+  if(i.al) q.push('alerta de dolor');
+  if(n) q.push(`${n} mensaje${n > 1 ? 's' : ''}`);
+  if(i.p.pend) q.push(`${i.p.pend} solicitud${i.p.pend > 1 ? 'es' : ''}`);
+  if(v) q.push(`${v} video${v > 1 ? 's' : ''}`);
+  if(q.length) return q.join(', ');
+  return i.sm.last ? 'entrenó ' + hace(i.sm.last) : 'sin sesiones aún';
+}
 function fxPacientes(){
   const q = FX.q.trim().toLowerCase();
   const list = fxInfos().filter(i => fxPass(i, FX.f) && (!q || (i.p.nombre || '').toLowerCase().includes(q) || i.cond.toLowerCase().includes(q)))
@@ -142,8 +153,8 @@ function fxPacientes(){
     ${FX.f !== 'todos' ? `<button type="button" class="fx-ftag" data-fxf="todos">${esc(fl)} · ${list.length}<span aria-hidden="true">✕</span><span class="sr">Quitar filtro</span></button>` : ''}
     ${patients.length ? (list.length ? `<div class="fx-list">${list.map(i => { const n = unreadBy[i.p.id] || 0, v = tecPendBy[i.p.id] || 0, pend = i.al + n + (i.p.pend || 0) + v; return `<button type="button" class="fx-rb fx-pat" data-fxopen="${esc(i.p.id)}">
       <i class="fx-d ${i.ds.k}" aria-label="${esc(ST_L[i.ds.k])}"></i>
-      <span class="fx-rt"><b>${esc(i.p.nombre || 'Sin nombre')}</b><span>${esc(fxCorto(i.s))}</span></span>
-      ${pend ? `<span class="fx-bdg"><em class="${i.al ? 'r' : 'b'}" aria-label="${pend} pendiente${pend > 1 ? 's' : ''}">${pend}</em></span>` : `<span class="fx-when">${esc(i.sm.last ? hace(i.sm.last) : '')}</span>`}${FX_I.chev}</button>`; }).join('')}</div>`
+      <span class="fx-rt"><b>${esc(i.p.nombre || 'Sin nombre')}</b><span>${esc([fxCorto(i.s), fxQue(i, n, v)].filter(Boolean).join(' · '))}</span></span>
+      ${pend ? `<span class="fx-bdg"><em class="${i.al ? 'r' : 'b'}" aria-hidden="true">${pend}</em></span>` : ''}${FX_I.chev}</button>`; }).join('')}</div>`
       : '<p class="fx-empty">Nadie coincide.</p>')
       : '<div class="fx-w fx-emptyw"><p>Aún no tienes usuarios ni usuarias.</p><button type="button" class="primary" data-fx="nuevo">Crear el primero</button></div>'}
   </div>`;

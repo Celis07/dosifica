@@ -1,8 +1,8 @@
 /* ===================== PORTADA DEL DEPORTISTA · WIDGETS (oct 2026) =====================
-   La primera pestaña es "Inicio": widgets de orden fijo al estilo del iPhone, claro u oscuro
-   según el celular. Arriba el estado del día con la sesión y el botón para entrenar; luego
-   semana, torneo o fase, récord, racha, la meta personal que escribe el deportista, el mensaje
-   sin leer y la lección del día; abajo, accesos a Chequeo, Registrar y Mensaje.
+   La primera pestaña es "Inicio": pocos bloques y en orden de importancia (dic 2026).
+   Arriba el estado del día con la sesión y el botón para entrenar; luego el mensaje sin leer del
+   fisio (si hay), semana y racha, torneo y récord solo cuando tienen datos, y la meta personal.
+   Sin frase del día ni accesos rápidos repetidos: el chequeo, registrar y el chat ya tienen su lugar.
    Al tocar la sesión se abre la vista del día (la antigua pestaña Hoy) con todos los ejercicios. */
 
 const PO_SVG = (p, w = 22, sw = 2) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -49,18 +49,18 @@ function poSemana(c){
     <svg class="po-rings" viewBox="0 0 96 96" width="70" height="70" aria-hidden="true">
       <circle class="tr ses" cx="48" cy="48" r="39"/><circle class="v ses" cx="48" cy="48" r="39" ${poRing(39, s / planned)} transform="rotate(-90 48 48)"/>
       <circle class="tr chk" cx="48" cy="48" r="24"/><circle class="v chk" cx="48" cy="48" r="24" ${poRing(24, chk / planned)} transform="rotate(-90 48 48)"/></svg>
-    <span class="po-s"><b class="ses">${s}/${planned}</b> sesiones · <b class="chk">${chk}/${planned}</b> chequeos</span></button>`};
+    <span class="po-s po-s2"><span><b class="ses">${s}/${planned}</b> sesiones</span><span><b class="chk">${chk}/${planned}</b> chequeos</span></span></button>`};
 }
 function poTorneo(c){
   const t = (c.semanas || []).flatMap(w => w.t || []).filter(t => t.f >= todayISO()).sort((a, b) => a.f.localeCompare(b.f))[0];
   if(t){ const d = poDays(t.f);
     return `<button type="button" class="po-w po-sq" data-po="plan"><span class="po-l">${esc(t.n || 'Torneo')}</span><b class="po-big">${d}</b><span class="po-s">${d === 1 ? 'día' : 'días'} · ${esc(fmtD(t.f))}</span></button>`; }
-  return `<button type="button" class="po-w po-sq" data-po="plan"><span class="po-l">Tu fase</span><b class="po-mid">${esc(hCap(hPhase(c)) || 'Plan')}</b><span class="po-s">Semana ${esc(c.semana)}${c.meso?.l ? ' · ' + esc(hLow(c.meso.l)) : ''}</span></button>`;
+  return '';   // sin torneo cerca: la fase ya se ve en "Mi plan"
 }
 function poRecord(){
   const lifts = typeof pxLifts === 'function' ? pxLifts() : {}, recs = typeof pxRecords === 'function' ? pxRecords(lifts) : [];
   const r = recs.slice().sort((a, b) => b.best.x.localeCompare(a.best.x) || b.n - a.n)[0];
-  if(!r) return `<button type="button" class="po-w po-sq" data-po="prog"><span class="po-l">Récord</span><b class="po-mid">Aún no</b><span class="po-s">Registra el peso de tus ejercicios para ver tus marcas.</span></button>`;
+  if(!r) return '';   // sin marcas todavía no se ocupa espacio
   const a = lifts[r.e].slice(-8), lo = Math.min(...a.map(p => p.kg)), hi = Math.max(...a.map(p => p.kg));
   const pts = a.map((p, i) => `${(4 + i * (132 / Math.max(1, a.length - 1))).toFixed(1)},${(26 - (hi > lo ? (p.kg - lo) / (hi - lo) : .5) * 22).toFixed(1)}`);
   return `<button type="button" class="po-w po-sq" data-po="prog" aria-label="Récord en ${esc(r.e)}: ${esc(PX.fmtN(r.best.kg))} kg">
@@ -105,20 +105,15 @@ function poFrase(){
 function poInicio(c){
   const nom = (A.p?.nombre || '').split(' ')[0];
   const sem = poSemana(c);
+  const extra = [poTorneo(c), poRecord()].filter(Boolean);
   return `<header class="ap-page po-top"><div><p class="po-date">${esc(hFecha())}</p><h1>${nom ? `Hola, ${esc(nom)}` : 'Inicio'}</h1></div>
       <button type="button" class="ap-avatar" data-htab="fisio" aria-label="Mi cuenta">${esc(hIni(A.p?.nombre))}</button></header>
     <div class="ap-body po-body">
       ${poEstado(c)}
       ${A.wOpen ? `<section class="ap-card ap-form">${wellForm('aw')}</section>` : ''}
-      <div class="po-grid">${sem.html}${poTorneo(c)}${poRecord()}${poRacha(sem.W)}</div>
-      ${poMeta()}
       ${poMensaje()}
-      ${poFrase()}
-      <nav class="po-quick" aria-label="Accesos rápidos">
-        <button type="button" data-po="chk"><span>${PO_I.chk}</span>Chequeo</button>
-        <button type="button" data-po="reg"><span>${PO_I.reg}</span>Registrar</button>
-        <button type="button" data-po="msg"><span>${PO_I.msg}${(A.msgs || []).some(x => x.autor !== 'deportista' && !x.leido_at) ? '<i class="po-badge" aria-label="mensaje sin leer"></i>' : ''}</span>Mensaje</button>
-      </nav>
+      <div class="po-grid">${sem.html}${poRacha(sem.W)}${extra.join('')}</div>
+      ${poMeta()}
       ${typeof pushCard === 'function' ? pushCard() : ''}
     </div>`;
 }
